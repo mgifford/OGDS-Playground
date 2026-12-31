@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-31T15:56:42.340Z",
+  "packages": {
+    "@ogds/elements": "1.0.0-beta.2",
+    "@ogds/tokens": "1.0.0-alpha",
+    "@ogds/uswds": "3.14.0"
+  },
+  "assets": [
+    {
+      "path": "assets/ogds/accordion.css",
+      "sha256": "fc88757483aafba7fa7b52f802e0223cc33ae569fb669756282146b4f436142d"
+    },
+    {
+      "path": "assets/ogds/colors.css",
+      "sha256": "ec2ed152bdb333fab9f4a93d21b6781ea1e5b7763c520149019c119bd6199856"
+    },
+    {
+      "path": "assets/ogds/spacing.css",
+      "sha256": "288e1f3a02f1d21b52d029815ab488a750d344a744eca1426c6c693974fb354b"
+    },
+    {
+      "path": "assets/ogds/breakpoints.css",
+      "sha256": "6caf84abea8cab431d2d5c4368c15d84250ef69ae4910119c7ac1d794a356d91"
+    },
+    {
+      "path": "assets/ogds/typography.css",
+      "sha256": "71d4eb51cf0c5585ef4b73636806779068071f63a68e42060f7482a0e1e7d112"
+    }
+  ]
+}
