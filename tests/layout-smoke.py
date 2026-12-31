@@ -8,6 +8,14 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     page.goto(Path("index.html").resolve().as_uri())
     page.wait_for_selector("#viewport-mode")
+    assert page.locator("#phase6-layout-bar").is_hidden()
+
+    page.locator("[data-id='task-list']").click()
+    assert "?example=task-list" in page.url
+    assert page.locator("#editor-title").inner_text() == "Task list editor"
+    page.go_back()
+    page.wait_for_function("new URL(location.href).searchParams.get('example') === null")
+    assert page.locator("#editor-title").inner_text() == "Accordion editor"
 
     page.locator("[data-id='banner']").click()
     assert "?example=banner" in page.url
@@ -51,5 +59,6 @@ with sync_playwright() as pw:
     page.set_viewport_size({"width": 320, "height": 800})
     assert page.locator("body").evaluate("e => e.scrollWidth <= e.clientWidth")
     browser.close()
+
 
 
