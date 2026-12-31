@@ -19,6 +19,13 @@ with sync_playwright() as pw:
     assert page.locator("#gallery-list button").count() == 1
     page.locator("#gallery-list button").click()
     assert frame.locator("dd").count() == 3
+    page.click("#share")
+    shared_url = page.locator("#share-url").input_value()
+    assert "state=" in shared_url and "example=undefined" not in shared_url
+    shared = browser.new_page()
+    shared.goto(shared_url)
+    shared_frame = shared.frames[1]
+    assert shared_frame.locator("dd").count() == 3
     with page.expect_download() as download_info:
         page.click("#save")
     download_info.value.save_as("/tmp/ogds-example.html")
