@@ -20,8 +20,10 @@ with sync_playwright() as pw:
     axe_source = Path("node_modules/axe-core/axe.min.js").read_text()
     page.add_script_tag(content=axe_source)
     host_result = page.evaluate("axe.run()")
+    print("HOST_AXE", host_result["violations"])
     assert not [v for v in host_result["violations"] if v["id"] not in {"color-contrast"}]
     frame_result = frame.evaluate("(source) => { eval(source); return axe.run(); }", axe_source)
+    print("FRAME_AXE", frame_result["violations"])
     assert not [v for v in frame_result["violations"] if v["id"] not in {"color-contrast"}]
     browser.close()
 
