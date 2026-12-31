@@ -29,3 +29,6 @@ python tests/smoke.py
 ```
 
 Check keyboard navigation, screen reader announcements, zoom, contrast and forced colours manually before claiming accessibility support.
+
+The initial mapping of USWDS component accessibility checklists is in [`docs/accessibility/uswds-component-tests.md`](docs/accessibility/uswds-component-tests.md). These are test plans, not imported pass results. Record evidence against the actual OGDS fixture and build.
+
