@@ -1,66 +1,85 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OGDS Playground</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162c43;font:16px/1.5 system-ui}header,nav,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102941;color:white;padding:17px 4%}header a{color:#a1f2de;margin-left:auto}h1{font-size:21px;margin:0}strong.logo{background:#88edd3;color:#102941;padding:4px 9px;border-radius:6px;font: bold 20px monospace}main,footer{width:92%;max-width:1500px;margin:auto}nav{margin:24px 0 16px}button,select{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid #8799aa;padding:9px 14px;border-radius:7px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#d7f6ef;color:#064f48;border-color:#087366}button.primary{background:#075e56;color:white;border-color:#075e56}button.primary:hover{background:#03473e}select{margin-right:auto}section{display:grid;grid-template-columns: minmax(325px, 39%) 1fr;gap:18px}article{background:white;border:1px solid #c2d0dc;border-radius:12px;overflow:hidden;min-width:0}.bar{padding:14px 18px;border-bottom:1px solid #d6dfe8;min-height:76px}.bar b{margin-right:auto}.bar button{font-size:14px}.row{padding:14px 18px;justify-content:space-between}input{vertical-align:middle;accent-color:#087366;cursor:pointer}input[type=color]{width:55px;height:34px;border:0;padding:0}textarea{display:block;width:100%;min-height:325px;background:#10273c;color:#e2f7ff;padding:18px;font:15px/1.65 monospace;resize:vertical;border:none;tab-size:2}textarea:focus{outline-offset:-4px}*:focus-visible{outline:4px solid #cb6500;outline-offset:2px}.canvas{background:radial-gradient(#c4d1db 1px,transparent 1px) 0 0/14px 14px,#e5ecf2;padding:22px;flex:1;display:flex}iframe{width:100%;background:white;margin:auto;border:1px solid #c9d2dc;border-radius:6px;height:100%;min-height:435px}.preview{display:flex;flex-direction:column}.small iframe{max-width:360px}p{margin:0;padding:16px 18px;font-size:15px}footer{padding:18px 0;color:#41586c;font-size:14px}a{color:#085a83}output{font-size:14px} @media(max-width:850px){section{grid-template-columns:1fr}.canvas{padding:8px}textarea{min-height:210px;height:240px}header a{margin:0}nav{margin-top:12px}}
-</style>
-<header><strong class="logo" aria-hidden="true">&lt;/&gt;</strong><h1>OGDS Playground</h1><a href="https://github.com/open-government-design-system/ogds-elements">OGDS Elements ↗</a></header>
-<main>
-<nav aria-label="Example tools"><label for="example">Example</label><select id="example"><option>Accordion</option><option>Definition list · lab example</option></select><button id="reset">Reset example</button><button class="primary" id="save">Download HTML</button></nav>
-<section aria-label="Playground">
-<article>
-<div class="bar"><b>Editor</b><button id="css" aria-pressed="true">CSS</button><button id="html" aria-pressed="false">HTML</button></div>
-<div class="row"><label>Background <input type="color" id="color"></label><label>Padding <input type="range" id="space" min="0" max="48" step="2"><output id="value" for="space"></output></label></div>
-<textarea id="code" spellcheck="false" aria-label="CSS editor"></textarea>
-<p id="hint"></p>
-</article>
-<article class="preview"><div class="bar"><b>Live preview</b><button id="wide" aria-pressed="true">Full width</button><button id="phone" aria-pressed="false">Narrow</button></div>
-<div class="canvas" id="canvas"><iframe title="Live component preview" sandbox="allow-same-origin"></iframe></div>
-<p id="lesson"></p></article>
-</section>
-<footer>Independent Open Government Design System playground. Edits stay in this tab until reload. <a href="https://github.com/open-government-design-system/ogds-elements/blob/develop/src/components/ogds-accordion/ogds-accordion.css">Accordion CSS source</a> · <a href="https://github.com/open-government-design-system/ogds-tokens">Explore tokens</a></footer>
-</main>
-<script src="assets/ogds/runtime.js"></script>
-let index=0,mode='css';
-const base=':root{--ogds-theme-color-base-ink:#192f43;--ogds-color-gray-10:#e6e6e6}body{font:17px/1.55 system-ui;color:#192f43;margin:clamp(16px,6vw,48px);overflow-wrap:anywhere}h1{font-size:1.65rem;line-height:1.2;margin:0 0 1.5rem}'+window.OGDS_ASSETS.accordion;
-const shell=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>OGDS example</title><style></style><body><main></main></body></html>`;
-function render(markup=true){
- const doc=frame.contentDocument,d=drafts[index];
- doc.querySelector('style').textContent=base+'\n'+d.css;
- if(markup){
- const t=doc.createElement('template');t.innerHTML=d.html;
- for(const el of t.content.querySelectorAll('*')){
- if(!/^(H[1-6]|P|DIV|SPAN|DETAILS|SUMMARY|DL|DT|DD|UL|OL|LI|STRONG|EM|BUTTON|BR|SECTION|ARTICLE|SMALL|CODE)$/.test(el.tagName)){el.remove();continue}
- for(const a of [...el.attributes])if(!/^(class|open|dir|lang|id|title|aria-[\w-]+)$/.test(a.name))el.removeAttribute(a.name)
- }
- doc.querySelector('main').replaceChildren(t.content);
- }
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OGDS Playground</title>
+  <script src="assets/ogds/runtime.js"></script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162c43;font:16px/1.5 system-ui}header,.toolbar,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102941;color:white;padding:17px 4%}header a{color:#a1f2de;margin-left:auto}h1{font-size:21px;margin:0}h2{font-size:1.25rem;margin:0 0 1rem}.intro{padding:26px 0 8px}.intro p{max-width:75ch;margin:0}strong.logo{background:#88edd3;color:#102941;padding:4px 9px;border-radius:6px;font:bold 20px monospace}main,footer{width:92%;max-width:1500px;margin:auto}.toolbar{margin:12px 0 16px}.toolbar label{font-weight:700}.toolbar input,.toolbar select{font:inherit;padding:9px 12px;border:1px solid #8799aa;border-radius:7px;background:white;color:inherit}.toolbar input{min-width:240px}.toolbar select{margin-right:auto}button{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid #8799aa;padding:9px 14px;border-radius:7px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#d7f6ef;color:#064f48;border-color:#087366}button.primary{background:#075e56;color:white;border-color:#075e56}.workspace{display:grid;grid-template-columns:minmax(210px,22%) minmax(325px,39%) 1fr;gap:18px;align-items:stretch}.workspace article,.gallery{background:white;border:1px solid #c2d0dc;border-radius:12px;overflow:hidden;min-width:0}.gallery{padding:0}.gallery h2{padding:16px 18px;margin:0;border-bottom:1px solid #d6dfe8;font-size:1.05rem}.gallery-list{list-style:none;margin:0;padding:8px}.gallery-list button{display:block;width:100%;text-align:start;border-color:transparent;margin:2px 0;background:transparent}.gallery-list button:hover,.gallery-list button[aria-current=true]{background:#e5f6f1;border-color:#86cbbd}.gallery-list small{display:block;color:#526b7d;font-weight:400}.bar{padding:14px 18px;border-bottom:1px solid #d6dfe8;min-height:76px}.bar b{margin-right:auto}.bar button{font-size:14px}.row{padding:14px 18px;justify-content:space-between}input{vertical-align:middle;accent-color:#087366;cursor:pointer}input[type=color]{width:55px;height:34px;border:0;padding:0}textarea{display:block;width:100%;min-height:325px;background:#10273c;color:#e2f7ff;padding:18px;font:15px/1.65 monospace;resize:vertical;border:none;tab-size:2}textarea:focus{outline-offset:-4px}*:focus-visible{outline:4px solid #cb6500;outline-offset:2px}.canvas{background:radial-gradient(#c4d1db 1px,transparent 1px) 0 0/14px 14px,#e5ecf2;padding:22px;flex:1;display:flex}iframe{width:100%;background:white;margin:auto;border:1px solid #c9d2dc;border-radius:6px;height:100%;min-height:435px}.preview{display:flex;flex-direction:column}.small iframe{max-width:360px}.note{margin:0;padding:14px 18px;font-size:14px;color:#41586c;border-top:1px solid #d6dfe8}.status{min-height:1.5em;color:#075e56;font-size:14px;padding:8px 0}footer{padding:18px 0;color:#41586c;font-size:14px}a{color:#085a83}output{font-size:14px}@media(max-width:1120px){.workspace{grid-template-columns:210px 1fr}.preview{grid-column:1/-1;min-height:550px}}@media(max-width:850px){.workspace{grid-template-columns:1fr}.gallery{grid-row:1}.toolbar input{min-width:180px}.canvas{padding:8px}textarea{min-height:210px;height:240px}header a{margin:0}}
+  </style>
+</head>
+<body>
+  <header><strong class="logo" aria-hidden="true">&lt;/&gt;</strong><h1>OGDS Playground</h1><a href="https://github.com/open-government-design-system/ogds-elements">OGDS Elements ↗</a></header>
+  <main>
+    <div class="intro"><h2>Explore and customize OGDS</h2><p>Choose an example, change its HTML or CSS and see the result immediately. The gallery labels upstream components and local teaching examples clearly.</p></div>
+    <div class="toolbar" aria-label="Example filters">
+      <label for="component-search">Find an example</label><input id="component-search" type="search" placeholder="Search accordion, banner..." autocomplete="off">
+      <label for="category">Category</label><select id="category"><option value="all">All examples</option><option value="component">OGDS component</option><option value="local">Local teaching example</option></select>
+      <button id="reset">Reset example</button><button class="primary" id="save">Download HTML</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section class="workspace" aria-label="Playground">
+      <aside class="gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">Examples <span id="result-count"></span></h2><ul class="gallery-list" id="gallery-list"></ul></aside>
+      <article>
+        <div class="bar"><b id="editor-title">Editor</b><button id="css" aria-pressed="true">CSS</button><button id="html" aria-pressed="false">HTML</button></div>
+        <div class="row"><label>Background <input type="color" id="color"></label><label>Padding <input type="range" id="space" min="0" max="48" step="2"><output id="value" for="space"></output></label></div>
+        <textarea id="code" spellcheck="false" aria-label="CSS editor"></textarea>
+        <p class="note" id="hint"></p>
+      </article>
+      <article class="preview"><div class="bar"><b>Live preview</b><button id="wide" aria-pressed="true">Full width</button><button id="phone" aria-pressed="false">Narrow</button></div><div class="canvas" id="canvas"><iframe title="Live component preview" sandbox="allow-same-origin"></iframe></div><p class="note" id="lesson"></p></article>
+    </section>
+  </main>
+  <footer>Independent Open Government Design System playground. <a href="https://github.com/open-government-design-system/ogds-elements/blob/develop/src/components/ogds-accordion/ogds-accordion.css">Accordion source</a> · <a href="https://github.com/open-government-design-system/ogds-tokens">Token source</a> · <a href="https://github.com/mgifford/OGDS-Playground/issues">Suggest an example</a></footer>
+  <script>
+    const by=id=>document.getElementById(id), frame=document.querySelector('iframe'), editor=by('code');
+    const registry={
+      accordion:{id:'accordion',label:'Accordion',category:'component',origin:'OGDS Elements',keywords:'accordion disclosure details expand collapse',source:'https://github.com/open-government-design-system/ogds-elements/blob/develop/src/components/ogds-accordion/ogds-accordion.css',description:'Native details and summary with OGDS accordion styling.',html:`<h1>Apply for a travel pass</h1>
+<div class="ogds-accordion bordered">
+  <details open><summary>Who can apply?</summary><div class="details-content">Residents aged 65 and older can apply for a reduced fare.</div></details>
+  <details><summary>What should I bring?</summary><div class="details-content">Bring proof of age and your address.</div></details>
+  <details><summary>How long does it take?</summary><div class="details-content">Allow 10 business days for delivery.</div></details>
+</div>`,css:`.ogds-accordion {
+  --ogds-theme-color-base-lightest: #dcf3ed;
+  --ogds-accordion-content-padding: 18px;
+  --ogds-accordion-border: 3px solid #147468;
 }
-function sync(){
- const s=drafts[index].css;
- for(const [id,key,pattern] of [['color','--ogds-theme-color-base-lightest','#[a-fA-F0-9]{6}'],['space',index?'--lab-padding':'--ogds-accordion-content-padding','[0-9]+px']]){
- const field=by(id),re=new RegExp('('+key+':\\s*)('+pattern+')(?=\\s*;)'),match=s.match(re);
- field.disabled=!match;
- if(match)field.value=id==='space'?parseInt(match[2]):match[2];
- if(id==='space')by('value').textContent=match?.[2]||'custom';
- field.oninput=()=>{drafts[index].css=drafts[index].css.replace(re,(_,prefix)=>prefix+field.value+(id==='space'?'px':''));if(mode==='css')editor.value=drafts[index].css;sync();render(false)}
- }
+
+summary { cursor: pointer; border-radius: 4px; }`,hint:'Try changing 3px to 8px. Open a section to see where the border appears.',lesson:'OGDS uses native details and summary for the accordion interaction. Its CSS custom properties expose colour, padding and borders.'},
+      banner:{id:'banner',label:'Official site banner',category:'component',origin:'OGDS Elements pattern',keywords:'banner government official notice',source:'https://github.com/open-government-design-system/ogds-elements/tree/develop/src/components/ogds-banner',description:'A teaching fixture based on the OGDS banner source.',html:`<div class="ogds-banner-demo"><strong>An official government website</strong><p>This example helps visitors understand that a site is official and uses a secure connection.</p><a href="#details">How to identify an official site</a></div><h1>Service overview</h1><p>Use this space to explore the banner’s colour and spacing.</p>`,css:`.ogds-banner-demo {
+  --banner-bg: #e6f4f1;
+  background: var(--banner-bg);
+  border-inline-start: 6px solid #147468;
+  padding: 20px;
 }
-function show(m){
- mode=m;editor.value=drafts[index][m];editor.setAttribute('aria-label',m.toUpperCase()+' editor');
- for(const k of ['css','html'])by(k).setAttribute('aria-pressed',k===m);
- by('hint').textContent=m==='css'?initial[index].hint:'Edit the text or add another item. Only supported structural HTML is rendered. Scripts, links and inline styles are excluded.';
- by('lesson').textContent=initial[index].lesson;sync()
+.ogds-banner-demo p { margin: .5rem 0; }`,hint:'Change --banner-bg and inspect the contrast of every text element.',lesson:'This static fixture teaches the OGDS banner pattern. The source link points to the upstream component; custom-element behaviour is documented separately.'},
+      taskList:{id:'task-list',label:'Task list',category:'component',origin:'OGDS Elements pattern',keywords:'task list workflow status progress',source:'https://github.com/open-government-design-system/ogds-elements/tree/develop/src/components/ogds-task-list',description:'A non-linear workflow with visible task status.',html:`<h1>Complete your application</h1><p>Tasks can be completed in any order.</p><ol class="ogds-task-list"><li><span class="status done">Completed</span><a href="#identity">Enter your identity details</a></li><li><span class="status doing">In progress</span><a href="#address">Add your address</a></li><li><span class="status todo">Not started</span><a href="#review">Review and submit</a></li></ol>`,css:`.ogds-task-list { list-style: none; margin: 1rem 0; padding: 0; }
+.ogds-task-list li { border-block-end: 1px solid #9aa9b4; padding: 1rem 0; }
+.ogds-task-list a { display: block; font-weight: 700; margin-block-start: .3rem; }
+.status { font-size: .9rem; font-weight: 700; }`,hint:'Try changing border-block-end to border-block-start and compare the reading order.',lesson:'OGDS task lists communicate status with text as well as styling. A task list is for non-linear work, not a linear stepper.'},
+      definition:{id:'definition',label:'Definition list',category:'local',origin:'Local teaching example',keywords:'definition list details terms application',source:'https://codepen.io/editor/caseywatts/pen/01a2cca9-f301-7fd5-ba1d-923302c22a36',description:'A plain HTML definition list inspired by the starter example.',html:`<h1>Application details</h1><dl class="ogds-dl"><dt>Application status</dt><dd>Under review</dd><dt>Reference number</dt><dd>12345678</dd><dt>Expected response</dt><dd>Within 10 business days</dd></dl>`,css:`.ogds-dl {
+  --ogds-theme-color-base-lightest: #ebefff;
+  --lab-padding: 22px;
+  background: var(--ogds-theme-color-base-lightest);
+  padding: var(--lab-padding);
+  border-inline-start: 5px solid #304890;
 }
-frame.onload=()=>{show('css');render()};frame.srcdoc=shell;
-editor.oninput=()=>{drafts[index][mode]=editor.value;sync();render(mode==='html')};
-for(const m of ['css','html'])by(m).onclick=()=>show(m);
-by('example').onchange=e=>{index=e.target.selectedIndex;show('css');render()};
-by('reset').onclick=()=>{drafts[index]={...initial[index]};show(mode);render()};
-for(const k of ['wide','phone'])by(k).onclick=()=>{by('canvas').classList.toggle('small',k==='phone');for(const b of ['wide','phone'])by(b).setAttribute('aria-pressed',b===k)};
-by('save').onclick=()=>{
- const copy=frame.contentDocument.documentElement.cloneNode(true);
- const style=copy.querySelector('style');style.textContent=style.textContent.replace(/<\/style/gi,'<\\/style');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));a.download='ogds-example.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-};
-</script></html>
+dt { font-weight: bold; }
+dd { margin: 0 0 1rem; }`,hint:'Try replacing solid with dashed. Switch to HTML to add another term and definition.',lesson:'This is a local teaching example. It demonstrates semantic HTML and an OGDS colour variable without claiming to be an upstream component.'}
+    };
+    const drafts=Object.fromEntries(Object.values(registry).map(d=>[d.id,{html:d.html,css:d.css}]));
+    let selected='accordion',mode='css';
+    const base=':root{--ogds-theme-color-base-ink:#192f43;--ogds-color-gray-10:#e6e6e6}body{font:17px/1.55 system-ui;color:#192f43;margin:clamp(16px,6vw,48px);overflow-wrap:anywhere}h1{font-size:1.65rem;line-height:1.2;margin:0 0 1.5rem}'+window.OGDS_ASSETS.accordion+window.OGDS_ASSETS.banner+window.OGDS_ASSETS.taskList;
+    const shell=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>OGDS example</title><style></style><body><main></main></body></html>`;
+    function announce(message){by('status').textContent=message;}
+    function safeMarkup(markup){const template=document.createElement('template');template.innerHTML=markup;const allowed=/^(H[1-6]|P|DIV|SPAN|DETAILS|SUMMARY|DL|DT|DD|UL|OL|LI|STRONG|EM|BUTTON|BR|SECTION|ARTICLE|SMALL|CODE|A)$/;for(const el of template.content.querySelectorAll('*')){if(!allowed.test(el.tagName)){el.remove();continue}for(const attr of [...el.attributes])if(!/^(class|open|dir|lang|id|title|aria-[\w-]+|href)$/.test(attr.name))el.removeAttribute(attr.name)}return template.content}
+    function render(markup=true){const doc=frame.contentDocument,d=drafts[selected];doc.querySelector('style').textContent=base+'\n'+d.css;if(markup)doc.querySelector('main').replaceChildren(safeMarkup(d.html));}
+    function syncControls(){const s=drafts[selected].css;const fields=[['color','--ogds-theme-color-base-lightest','#[a-fA-F0-9]{6}'],['space',selected==='definition'?'--lab-padding':'--ogds-accordion-content-padding','[0-9]+px']];for(const [id,key,pattern] of fields){const field=by(id),re=new RegExp('('+key+':\\s*)('+pattern+')(?=\\s*;)'),match=s.match(re);field.disabled=!match;if(match)field.value=id==='space'?parseInt(match[2]):match[2];if(id==='space')by('value').textContent=match?.[2]||'custom';field.oninput=()=>{drafts[selected].css=drafts[selected].css.replace(re,(_,prefix)=>prefix+field.value+(id==='space'?'px':''));if(mode==='css')editor.value=drafts[selected].css;syncControls();render(false)}}}
+    function showEditor(nextMode=mode){mode=nextMode;editor.value=drafts[selected][mode];editor.setAttribute('aria-label',mode.toUpperCase()+' editor for '+registry[selected].label);for(const k of ['css','html'])by(k).setAttribute('aria-pressed',k===mode);by('hint').textContent=mode==='css'?registry[selected].hint:'Edit text or add another item. Scripts, event handlers, inline styles and unsupported elements are removed from the preview.';by('lesson').textContent=registry[selected].lesson;by('editor-title').textContent=registry[selected].label+' editor';syncControls();}
+    function filtered(){const query=by('component-search').value.trim().toLowerCase(),category=by('category').value;return Object.values(registry).filter(d=>(category==='all'||d.category===category)&&(!query||[d.label,d.description,d.keywords,d.origin].join(' ').toLowerCase().includes(query)))}
+    function drawGallery(){const list=by('gallery-list'),items=filtered();list.replaceChildren();for(const d of items){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.dataset.id=d.id;button.setAttribute('aria-current',d.id===selected?'true':'false');button.innerHTML=`${d.label}<small>${d.origin}</small>`;button.onclick=()=>selectExample(d.id);li.append(button);list.append(li)}by('result-count').textContent=`(${items.length})`;if(!items.length){const li=document.createElement('li');li.textContent='No examples match those filters.';li.style.padding='12px';list.append(li)}}
+    function selectExample(id){if(!registry[id])return;selected=id;drawGallery();showEditor('css');render();announce(`${registry[id].label} selected`);}
+    frame.onload=()=>{showEditor('css');render()};frame.srcdoc=shell;editor.oninput=()=>{drafts[selected][mode]=editor.value;syncControls();render(mode==='html')};for(const m of ['css','html'])by(m).onclick=()=>showEditor(m);by('component-search').oninput=drawGallery;by('category').onchange=drawGallery;by('reset').onclick=()=>{drafts[selected]={html:registry[selected].html,css:registry[selected].css};showEditor(mode);render();announce(`${registry[selected].label} reset`)};for(const k of ['wide','phone'])by(k).onclick=()=>{by('canvas').classList.toggle('small',k==='phone');for(const b of ['wide','phone'])by(b).setAttribute('aria-pressed',b===k);announce(k==='phone'?'Narrow preview selected':'Full-width preview selected')};by('save').onclick=()=>{const copy=frame.contentDocument.documentElement.cloneNode(true),style=copy.querySelector('style');style.textContent=style.textContent.replace(/<\/style/gi,'<\\/style');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));a.download=`ogds-${selected}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);announce('Downloaded '+registry[selected].label+' HTML')};drawGallery();
+  </script>
+</body>
+</html>
