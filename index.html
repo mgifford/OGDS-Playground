@@ -73,7 +73,7 @@ dd { margin: 0 0 1rem; }`,hint:'Try replacing solid with dashed. Switch to HTML 
     const drafts=Object.fromEntries(Object.values(registry).map(d=>[d.id,{html:d.html,css:d.css}]));
     let selected='accordion',mode='css';
     const base=':root{--ogds-theme-color-base-ink:#192f43;--ogds-color-gray-10:#e6e6e6}body{font:17px/1.55 system-ui;color:#192f43;margin:clamp(16px,6vw,48px);overflow-wrap:anywhere}h1{font-size:1.65rem;line-height:1.2;margin:0 0 1.5rem}'+window.OGDS_ASSETS.accordion+window.OGDS_ASSETS.banner+window.OGDS_ASSETS.taskList;
-    const shell=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>OGDS example</title><style></style><body><main></main></body></html>`;
+    const shell=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>OGDS example</title><style></style><body><main><h1>Apply for a travel pass</h1><div class="ogds-accordion"><details><summary>Who can apply?</summary><div class="details-content">Residents aged 65 and older can apply for a reduced fare.</div></details></div></main></body></html>`;
     function announce(message){by('status').textContent=message;}
     const SHARE_VERSION=1,MAX_FRAGMENT=120000;
     function base64UrlEncode(value){return encodeURIComponent(value)}
