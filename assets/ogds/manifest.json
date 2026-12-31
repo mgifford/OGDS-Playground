@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T15:56:42.340Z",
+  "generatedAt": "2026-12-31T16:00:30.891Z",
   "packages": {
     "@ogds/elements": "1.0.0-beta.2",
     "@ogds/tokens": "1.0.0-alpha",
@@ -9,6 +9,14 @@
     {
       "path": "assets/ogds/accordion.css",
       "sha256": "fc88757483aafba7fa7b52f802e0223cc33ae569fb669756282146b4f436142d"
+    },
+    {
+      "path": "assets/ogds/banner.css",
+      "sha256": "050fb060f4d8590045f218223301e5f566155f948b0b90b71c1f0d40925b433e"
+    },
+    {
+      "path": "assets/ogds/task-list.css",
+      "sha256": "38537e91c2985a8d52f9b03ae9b816d697399871059927a917660dd5708bf151"
     },
     {
       "path": "assets/ogds/colors.css",
