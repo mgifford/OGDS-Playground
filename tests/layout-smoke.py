@@ -8,6 +8,14 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     page.goto(Path("index.html").resolve().as_uri())
     page.wait_for_selector("#viewport-mode")
+    assert page.locator("#phase6-layout-bar").is_hidden()
+
+    page.locator("[data-id='task-list']").click()
+    assert "?example=task-list" in page.url
+    assert page.locator("#editor-title").inner_text() == "Task list editor"
+    page.go_back()
+    page.wait_for_function("new URL(location.href).searchParams.get('example') === null")
+    assert page.locator("#editor-title").inner_text() == "Accordion editor"
 
     page.locator("[data-id='banner']").click()
     assert "?example=banner" in page.url
@@ -39,7 +47,7 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Focus preview").first.click()
     assert "phase6-focus" in page.locator(".workspace").get_attribute("class")
     assert page.locator(".preview").evaluate("e => e.getBoundingClientRect().width") > 1000
-    page.get_by_role("button", name="Restore layout").first.click()
+    page.get_by_role("button", name="Restore workspace").first.click()
     assert page.locator(".gallery").is_visible()
 
     page.get_by_role("button", name="Minimize Live preview").click()
@@ -51,5 +59,6 @@ with sync_playwright() as pw:
     page.set_viewport_size({"width": 320, "height": 800})
     assert page.locator("body").evaluate("e => e.scrollWidth <= e.clientWidth")
     browser.close()
+
 
 
