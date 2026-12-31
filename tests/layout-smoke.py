@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Minimize Examples").click()
     assert "is-collapsed" in page.locator(".gallery").get_attribute("class")
     assert page.locator(".gallery").evaluate("e => e.getBoundingClientRect().width") == 56
-    page.get_by_role("button", name="Show Examples").click()
+    page.locator(".phase6-toggle[aria-label='Show Examples']").click()
     assert page.locator(".gallery").is_visible()
 
     page.get_by_role("button", name="Focus preview").first.click()
@@ -44,7 +44,7 @@ with sync_playwright() as pw:
 
     page.get_by_role("button", name="Minimize Live preview").click()
     assert "is-collapsed" in page.locator(".preview").get_attribute("class")
-    page.get_by_role("button", name="Show Live preview").click()
+    page.locator(".phase6-toggle[aria-label='Show Live preview']").click()
     page.get_by_role("button", name="Reset widths").click()
     assert page.locator("[role=separator]").first.get_attribute("aria-valuenow") == "260"
 
