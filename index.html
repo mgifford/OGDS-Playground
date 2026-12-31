@@ -26,10 +26,10 @@
       <article>
         <div class="bar"><b id="editor-title">Editor</b><button id="css" aria-pressed="true">CSS</button><button id="html" aria-pressed="false">HTML</button></div>
         <div class="token-panel"><h3>Design tokens</h3><label><input type="color" id="color"><span><span id="color-label">Background</span><code id="color-token"></code></span></label><label><input type="range" id="space" min="0" max="48" step="2"><span><span id="space-label">Padding</span> <output id="value" for="space"></output><code id="space-token"></code></span></label><button type="button" id="reset-token">Reset managed tokens</button></div>
-        <textarea id="code" spellcheck="false" aria-label="CSS editor"></textarea>
+        <textarea id="code" spellcheck="false" aria-label="CSS editor" aria-describedby="hint"></textarea>
         <p class="note" id="hint"></p>
       </article>
-      <article class="preview"><div class="bar"><b>Live preview</b><button id="wide" aria-pressed="true">Full width</button><button id="phone" aria-pressed="false">Narrow</button></div><div class="canvas" id="canvas"><iframe title="Live component preview" sandbox="allow-same-origin"></iframe></div><p class="note" id="lesson"></p></article>
+      <article class="preview"><div class="bar"><b>Live preview</b><button id="wide" aria-pressed="true">Full width</button><button id="phone" aria-pressed="false">Narrow</button></div><div class="canvas" id="canvas"><iframe title="Live component preview" aria-describedby="lesson" sandbox="allow-same-origin"></iframe></div><p class="note" id="lesson"></p></article>
     </section>
   </main>
   <footer>Independent Open Government Design System playground. <a href="https://github.com/open-government-design-system/ogds-elements/blob/develop/src/components/ogds-accordion/ogds-accordion.css">Accordion source</a> · <a href="https://github.com/open-government-design-system/ogds-tokens">Token source</a> · <a href="https://github.com/mgifford/OGDS-Playground/issues">Suggest an example</a></footer>
