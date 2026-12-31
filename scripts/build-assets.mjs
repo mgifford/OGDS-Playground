@@ -6,6 +6,8 @@ const root = resolve(import.meta.dirname, "..");
 const packageRoot = name => resolve(root, "node_modules", name);
 const targets = [
   ["@ogds/elements/src/components/ogds-accordion/ogds-accordion.css", "accordion.css"],
+  ["@ogds/elements/src/components/ogds-banner/ogds-banner.css", "banner.css"],
+  ["@ogds/elements/src/components/ogds-task-list/ogds-task-list.css", "task-list.css"],
   ["@ogds/tokens/build/css/colors.css", "colors.css"],
   ["@ogds/tokens/build/css/spacing.css", "spacing.css"],
   ["@ogds/tokens/build/css/breakpoints.css", "breakpoints.css"],
@@ -28,5 +30,7 @@ for (const [source, target] of targets) {
 manifest.generatedAt = new Date().toISOString();
 await writeFile(resolve(root, "assets/ogds/manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 const accordion = await readFile(resolve(root, "assets/ogds/accordion.css"), "utf8");
+const banner = await readFile(resolve(root, "assets/ogds/banner.css"), "utf8");
+const taskList = await readFile(resolve(root, "assets/ogds/task-list.css"), "utf8");
 const tokens = await readFile(resolve(root, "assets/ogds/colors.css"), "utf8");
-await writeFile(resolve(root, "assets/ogds/runtime.js"), `window.OGDS_ASSETS=${JSON.stringify({ accordion, tokens, manifest })};\n`);
+await writeFile(resolve(root, "assets/ogds/runtime.js"), `window.OGDS_ASSETS=${JSON.stringify({ accordion, banner, taskList, tokens, manifest })};\n`);
