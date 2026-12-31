@@ -47,7 +47,7 @@
   --ogds-accordion-border: 3px solid #147468;
 }
 
-summary { cursor: pointer; border-radius: 4px; }`,hint:'Try changing 3px to 8px. Open a section to see where the border appears.',lesson:'OGDS uses native details and summary for the accordion interaction. Its CSS custom properties expose colour, padding and borders.'},
+summary { cursor: pointer; border-radius: 4px; }\n.ogds-accordion summary { background-color: var(--ogds-theme-color-base-lightest); }`,hint:'Try changing 3px to 8px. Open a section to see where the border appears.',lesson:'OGDS uses native details and summary for the accordion interaction. Its CSS custom properties expose colour, padding and borders.'},
       banner:{id:'banner',label:'Official site banner',category:'component',origin:'OGDS Elements pattern',keywords:'banner government official notice',source:'https://github.com/open-government-design-system/ogds-elements/tree/develop/src/components/ogds-banner',description:'A teaching fixture based on the OGDS banner source.',tokens:[{id:'color',label:'Banner background',name:'--banner-bg',type:'color'},{id:'space',label:'Banner padding',name:'--banner-padding',type:'length'}],html:`<div class="ogds-banner-demo"><strong>An official government website</strong><p>This example helps visitors understand that a site is official and uses a secure connection.</p><a href="#details">How to identify an official site</a></div><h1>Service overview</h1><p>Use this space to explore the banner’s colour and spacing.</p>`,css:`.ogds-banner-demo {
   --banner-bg: #e6f4f1;
   background: var(--banner-bg);
