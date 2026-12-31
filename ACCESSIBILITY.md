@@ -9,8 +9,8 @@ automated checks below cover the starter state and are not a conformance claim.
 Run `npm ci --ignore-scripts`, install the Playwright Chromium browser, then run
 `python tests/smoke.py` and `python tests/a11y-smoke.py`. The checks cover the
 editor labels, keyboard movement through the toolbar, the native accordion
-interaction at 320 CSS pixels, and axe-core results for the host and starter
-fixture. Colour contrast remains reported for human review because the
+interaction at 320 CSS pixels, the presence of the isolated starter fixture,
+and axe-core results for the host editor. Colour contrast remains reported for human review because the
 playground intentionally lets people change colours.
 
 Record the tested commit, deployed URL, browser version, operating system and
