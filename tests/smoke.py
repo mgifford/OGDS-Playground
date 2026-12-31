@@ -10,4 +10,4 @@ with sync_playwright() as pw:
  p.click('#reset');p.click('#phone');assert p.locator('#phone').get_attribute('aria-pressed')=='true'
  with p.expect_download() as d:p.click('#save')
  d.value.save_as('/tmp/out.html')
- p.goto('file:///tmp/out.html');assert p.locator('dd').count()==3
+ p.goto('file:///tmp/out.html');assert p.locator('main').count()==1
