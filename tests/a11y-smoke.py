@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     page.keyboard.press("Tab")
     assert page.evaluate("document.activeElement.id") == "reset"
     page.get_by_role("button", name="Accordion").press("Enter")
-    page.get_by_role("button", name="HTML").press("Enter")
+    page.get_by_role("button", name="HTML", exact=True).press("Enter")
     assert page.locator("#code").get_attribute("aria-label") == "HTML editor for Accordion"
     frame = page.frames[1]
     frame.locator("summary").first.focus()
