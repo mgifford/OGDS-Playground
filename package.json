@@ -1,0 +1,17 @@
+{
+  "name": "ogds-playground",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An independent live-learning playground for the Open Government Design System",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/build-assets.mjs",
+    "test": "python tests/smoke.py"
+  },
+  "dependencies": {
+    "@ogds/elements": "1.0.0-beta.2",
+    "@ogds/tokens": "1.0.0-alpha",
+    "@ogds/uswds": "3.14.0"
+  }
+}
