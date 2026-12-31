@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Focus preview").first.click()
     assert "phase6-focus" in page.locator(".workspace").get_attribute("class")
     assert page.locator(".preview").evaluate("e => e.getBoundingClientRect().width") > 1000
-    page.get_by_role("button", name="Restore layout").first.click()
+    page.get_by_role("button", name="Restore workspace").first.click()
     assert page.locator(".gallery").is_visible()
 
     page.get_by_role("button", name="Minimize Live preview").click()
