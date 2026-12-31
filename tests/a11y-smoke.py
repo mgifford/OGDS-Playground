@@ -7,9 +7,9 @@ with sync_playwright() as pw:
     page.goto(Path("index.html").resolve().as_uri())
     page.locator("#component-search").focus()
     page.keyboard.press("Tab")
-    assert page.locator("#category").is_focused()
+    assert page.evaluate("document.activeElement.id") == "category"
     page.keyboard.press("Tab")
-    assert page.locator("#reset").is_focused()
+    assert page.evaluate("document.activeElement.id") == "reset"
     page.get_by_role("button", name="Accordion").press("Enter")
     page.get_by_role("button", name="HTML").press("Enter")
     assert page.locator("#code").get_attribute("aria-label") == "HTML editor for Accordion"
